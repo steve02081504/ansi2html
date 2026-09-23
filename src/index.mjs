@@ -185,7 +185,7 @@ function textToHtml(text) {
 	return escaped
 		.replaceAll('\t', '&nbsp;&nbsp;&nbsp;&nbsp;')
 		.replaceAll(' ', '&nbsp;')
-		.replaceAll('\n', '<br/>\n')
+		.replaceAll('\n', '<br/>')
 }
 
 /**
@@ -281,7 +281,7 @@ function stripOscTitleSequences(text) {
  * @returns {string} HTML 字符串。
  */
 export function ansiToHtml(text) {
-	const cleaned = stripOscTitleSequences(text)
+	const cleaned = stripOscTitleSequences(text).replace(/\r\n?/g, '\n')
 	const parts = []
 	const re = new RegExp(`${OSC8_REGEX.source}|${OSC8_C1_REGEX.source}`, 'g')
 	let lastIndex = 0

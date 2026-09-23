@@ -12,7 +12,17 @@ test('ansiToHtml should convert basic SGR color', () => {
 
 test('ansiToHtml should preserve whitespace by default', () => {
 	const html = ansiToHtml('a b\nc')
-	assert.equal(html, 'a&nbsp;b<br/>\nc')
+	assert.equal(html, 'a&nbsp;b<br/>c')
+})
+
+test('ansiToHtml should normalize CRLF and lone CR line endings', () => {
+	assert.equal(ansiToHtml('alpha\r\nbeta\ngamma'), 'alpha<br/>beta<br/>gamma')
+	assert.equal(ansiToHtml('alpha\rbeta'), 'alpha<br/>beta')
+})
+
+test('ansiToHtml should not emit a literal newline after <br/>', () => {
+	assert.equal(ansiToHtml('a\nb'), 'a<br/>b')
+	assert.ok(!ansiToHtml('a\nb').includes('\n'))
 })
 
 test('should render OSC8 hyperlinks as anchor tags', () => {
